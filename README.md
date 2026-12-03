@@ -47,3 +47,14 @@ MIT
 <p align="center">
   <sub>⚡ Built as part of a portfolio of real-world projects across Full-Stack, AI/Data, Mobile, and Systems</sub>
 </p>
+
+## 🚀 How to Run
+
+### Start the Application
+npm start  # runs on port 3100, SSE stream at /api/events
+
+### Seed/Initialize Data
+npm run simulate -- 60  # prefill 60 deterministic samples
+
+### Run Tests
+npm test  # runs unit tests for aggregation, simulator, API
