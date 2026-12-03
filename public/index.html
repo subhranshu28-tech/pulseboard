@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PulseBoard — live operations</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span> PulseBoard <span class="subtitle">/ production</span></div>
+      <div class="topbar-right">
+        <span id="connection" class="connection connecting"><span class="led"></span><span id="connection-text">Connecting…</span></span>
+        <span id="clock" class="clock">—</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="cards" id="cards" aria-label="Current metrics"></section>
+
+      <div class="panels">
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div><h2>Service signals</h2><p class="muted">CPU utilisation and request latency · last 60 samples</p></div>
+            <div class="legend"><span><i class="swatch cpu"></i> CPU %</span><span><i class="swatch latency"></i> Latency</span><span><i class="swatch avg"></i> 7-sample avg</span></div>
+          </div>
+          <div id="chart" class="chart"></div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-head">
+            <div><h2>Live event log</h2><p class="muted">Streamed over Server-Sent Events</p></div>
+            <button id="inject" type="button" title="Append one simulated sample">+ Sample</button>
+          </div>
+          <ol id="events" class="events"><li class="muted">Waiting for events…</li></ol>
+        </section>
+      </div>
+    </main>
+
+    <footer>PulseBoard · Node built-ins only · data persisted in SQLite</footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
